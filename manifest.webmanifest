@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "حصّالتي - حصالة الادخار",
+  "short_name": "حصّالتي",
+  "description": "حصالة ادخار بمربعات عشوائية وحفظ تلقائي بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c120f",
+  "theme_color": "#101713",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="حصالة ادخار بسيطة تعمل بدون إنترنت وتحفظ تقدمك على جهازك.">
+  <title>حصّالتي | حصالة الادخار</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="حصّالتي - الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ج</span>
+        <span>
+          <strong>حصّالتي</strong>
+          <small>كل مربع يقربك لهدفك</small>
+        </span>
+      </a>
+      <button id="installBtn" class="install-btn" type="button" hidden>
+        <span aria-hidden="true">↓</span> تثبيت التطبيق
+      </button>
+    </header>
+
+    <section id="setupView" class="panel setup-panel" aria-labelledby="setupTitle">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ابدأ من هنا</span>
+          <h1 id="setupTitle">جهّز حصالتك</h1>
+          <p class="muted">اكتب قيمة كل فئة وعدد المربعات المطلوبة منها.</p>
+        </div>
+        <span class="heading-icon" aria-hidden="true">＋</span>
+      </div>
+
+      <div class="column-labels" aria-hidden="true">
+        <span>قيمة المربع (جنيه)</span>
+        <span>العدد</span>
+        <span></span>
+      </div>
+      <div id="denominationRows" class="denomination-rows"></div>
+
+      <button id="addRowBtn" class="add-row-btn" type="button">
+        <span aria-hidden="true">＋</span> إضافة فئة جديدة
+      </button>
+
+      <div class="setup-summary">
+        <div>
+          <span class="muted">إجمالي هدف الحصالة</span>
+          <strong id="setupTotal">٠ جنيه</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div>
+          <span class="muted">عدد المربعات</span>
+          <strong id="setupCount">٠</strong>
+        </div>
+      </div>
+
+      <p id="setupError" class="error-message" role="alert" hidden></p>
+      <button id="createBtn" class="primary-btn" type="button">إنشاء الحصالة <span aria-hidden="true">←</span></button>
+      <button id="cancelEditBtn" class="secondary-btn cancel-edit-btn" type="button" hidden>إلغاء التعديل والعودة للحصالة</button>
+      <p class="privacy-note"><span aria-hidden="true">🔒</span> بياناتك محفوظة على هذا الجهاز فقط، ولا تحتاج إلى إنترنت.</p>
+    </section>
+
+    <section id="savingsView" hidden aria-labelledby="savingsTitle">
+      <div class="hero-card">
+        <div class="hero-topline">
+          <span class="hero-label" id="savingsTitle">إجمالي اللي جمعته</span>
+          <span class="live-dot"><i></i> حفظ تلقائي</span>
+        </div>
+        <div class="hero-total"><strong id="savedTotal">٠</strong><span>جنيه</span></div>
+        <div class="progress-track" role="progressbar" aria-label="نسبة تحقيق هدف الادخار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-caption">
+          <span id="progressPercent">٠٪ من الهدف</span>
+          <span id="targetTotal">الهدف: ٠ جنيه</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon collected-icon" aria-hidden="true">✓</span>
+          <div><strong id="collectedCount">٠</strong><span>مربع تم ادخاره</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon remaining-icon" aria-hidden="true">▦</span>
+          <div><strong id="remainingCount">٠</strong><span>مربع متبقي</span></div>
+        </article>
+      </div>
+
+      <div class="grid-heading">
+        <div>
+          <h2>اختار مربع وادّخره</h2>
+          <p class="muted">اضغط على كل مربع مرة واحدة بعد ما تدّخر قيمته.</p>
+        </div>
+        <span class="grid-counter" id="gridCounter">٠ / ٠</span>
+      </div>
+
+      <div id="savingsGrid" class="savings-grid" aria-label="مربعات الادخار"></div>
+
+      <div id="completeBanner" class="complete-banner" hidden>
+        <span class="complete-check" aria-hidden="true">✓</span>
+        <div><strong>ألف مبروك! 🎉</strong><span>حققت هدف الحصالة بالكامل.</span></div>
+      </div>
+
+      <div class="actions-panel">
+        <button id="undoBtn" class="secondary-btn" type="button" disabled>↶ تراجع عن آخر ضغطة</button>
+        <div class="action-row">
+          <button id="editBtn" class="text-btn" type="button">✎ تعديل الفئات</button>
+          <button id="resetBtn" class="text-btn danger-text" type="button">إعادة ضبط التقدم</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>حصّالتي</span><span>•</span><span>ادّخر على مهلك، المهم تستمر</span>
+    </footer>
+  </main>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <form method="dialog" class="dialog-content">
+      <span class="dialog-symbol" aria-hidden="true">!</span>
+      <h2 id="dialogTitle">تأكيد العملية</h2>
+      <p id="dialogMessage">هل أنت متأكد؟</p>
+      <div class="dialog-actions">
+        <button class="secondary-btn" value="cancel">إلغاء</button>
+        <button id="dialogConfirm" class="primary-btn compact" value="confirm">تأكيد</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
